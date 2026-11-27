@@ -1,0 +1,16 @@
+// prisma generate 는 postinstall 에서 돌아간다. 빌드 이미지가 package.json 만 복사하면
+// 이 파일을 못 찾아 빌드가 실패한다 (pier 가 고친 부분).
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Note {
+  id        Int      @id @default(autoincrement())
+  body      String
+  createdAt DateTime @default(now())
+}
